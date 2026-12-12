@@ -35,10 +35,11 @@ else:
 #Q7) Find and correct the indentation error:
 
 # Error: Both print statements must be on new lines and indented inside the if block.
-if 10 > 5:
+"""if 10 > 5:
     print("10 is greater")
     print("This is Python")
-
+"""
+    
 #Q8) Predict the output of this code:
 
 name = "Vishnu"
