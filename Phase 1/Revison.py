@@ -296,3 +296,251 @@ print(f"Total: ${total:,.2f} ({discount:.1%}off)")
 
 # Week 1 Day 3
 
+'''Q1) Create variables for a student's name, college name, and semester fee, then calculate the 
+total fee for two semesters using *=. Print the student's details and total fee using an f-string.'''
+
+Student_name = "Vishnu"
+College_name = "MLR INSTITUTE OF TECHNOLOGY"
+semester_fee = 50000
+
+semester_fee *= 2
+
+print(f"Student Name: {Student_name}")
+print(f"College Name: {College_name}")
+print(f"Semester Fee: {semester_fee}")
+
+'''Q2) A customer adds three products costing ₹500, ₹750, and ₹250 to a shopping cart;
+ use += to maintain the running total and print the final bill.'''
+
+item_1 = 500
+item_1 += 750
+item_1 += 250
+
+total = item_1
+  
+print(f"Final Bill: {total}")
+
+'''Q3)Store an employee's monthly salary in a variable, subtract ₹2,000 as a deduction using -=,
+ and print the employee's final salary. '''
+
+salary = 79000
+salary -= 2000
+print(f"Final Salary: {salary}")
+
+'''Q4) Create variables to store a user's name, age, email, and account status,
+ then print each variable along with its data type using type().'''
+
+user_name = input("Enter username: ")
+age = int(input("Enter age: "))
+email = input("Enter Email:")
+account_status = input("Account Status:")
+
+print(user_name, type(user_name))
+print(age, type(age))
+print(email, type(email))
+print(account_status, type(account_status))
+
+'''Q5)A shop has 100 products in stock, sells 15 products, and receives 30 new products;
+ update the stock using augmented assignment operators and print the remaining inventory.'''
+
+total_products = 100
+total_products -= 15
+total_products += 30
+
+print(f"Remaining Inventory: {total_products}")
+
+'''Q6)Create two bank account variables with balances of ₹5,000 and ₹8,000,
+ then swap their balances without using a third variable and display both balances.'''
+
+acc_1 = 5000
+acc_2 = 8000
+
+acc_1,acc_2 = acc_2,acc_1
+
+print(f"Balance of account 1: {acc_1}")
+print(f"Balance of account 2: {acc_2}")
+
+'''Q7) Create a constant named MAX_LOGIN_ATTEMPTS with a value of 5, maintain a user's failed login 
+attempts using +=, and print how many attempts remain.'''
+
+MAX_LOGIN_ATTEMPTS = 5
+
+failed_attempts = 0
+
+failed_attempts += 1
+failed_attempts += 1
+
+remaining_attempts = MAX_LOGIN_ATTEMPTS - failed_attempts
+
+print(f"Maximum attempts: {MAX_LOGIN_ATTEMPTS}")
+print(f"Failed attempts: {failed_attempts}")
+print(f"Remaining attemppts: {remaining_attempts}")
+
+'''Q8) Store an employee's name, age, salary, and department in four variables,
+then assign all four values to another set of variables using multiple assignment and print the employee profile.'''
+
+name = "Vishnu"
+age = 21
+Salary = 896500
+department = "I.T. Department"
+
+emp_name, emp_age, amp_salary, emp_department = name, age, Salary, department
+
+print(f"Employee Name: {emp_name}")
+print(f"Employee Age: {age}yrs")
+
+'''Q9) Store a product price of ₹2,000, apply a discount of ₹500 using -=,
+ and calculate the final price with an f-string that displays the product name and discounted price.'''
+
+product_name = "C.M.F. Ear Buds"
+product_price = 2000
+product_price -= 500
+
+print(f"I have brought {product_name} at a discounted price of {product_price}")
+
+'''Q10) Create variables for three students' names and assign them to three variables in one line,
+ then swap the first and third students and print the updated enrollment order.'''
+
+stud_1 = "Vishnu"
+stud_2 = "Ram"
+stud_3 = "Mihir"
+
+student_1, student_2, student_3 = stud_3,stud_2,stud_1
+
+print(f"Student 1: {student_1}")
+print(f"Student 2: {student_2}")
+print(f"Student 3: {student_3}")
+
+
+# Week 1 Day 4
+
+'''Q1) Create a function that accepts an employee's basic salary and bonus as parameters,
+ calculates the total salary, and returns the result. Print the employee's total salary using an f-string.'''
+
+emp_salary = int(input("Enter Salary: "))
+emp_bonus = int(input("Enter Bonus: "))
+
+total_salary = emp_salary + emp_bonus
+
+print(f"Employee's Total Salary: {total_salary}")
+
+'''Q2) Create a global variable cart_total = 0 and write a function that accepts a product price
+ and returns the updated cart total without modifying the global variable.'''
+
+cart_total = 0
+
+def add_to_cart(price):
+    return cart_total + price
+
+cart_total = add_to_cart(500)
+cart_total = add_to_cart(750)
+cart_total = add_to_cart(250)
+
+print(f"Total cartvalue: {cart_total}")
+
+'''Q3) Store marks of three subjects in separate variables, calculate their average, and
+ display the result rounded to two decimal places. Use a function to perform the calculation.
+'''
+
+sub_1 = 95
+sub_2 = 89
+sub_3 = 85
+
+avg = (sub_1 + sub_2 + sub_3)/3
+
+print(f"Student Average: {avg:.2f}")
+
+'''Q4) Create a function that accepts an account balance and withdrawal amount, 
+checks whether sufficient balance exists, and returns the remaining balance or None if the withdrawal is invalid.'''
+
+def withdraw_money(balance, amount):
+    if amount <= 0 or amount > balance:
+        return None
+    return balance - amount
+
+
+account_balance = int(input("Account Balance: "))
+withdrawal_amount = int(input("Withdrawal Amount: "))
+
+remaining_balance = withdraw_money(account_balance, withdrawal_amount)
+
+if remaining_balance is None:
+    print("Invalid withdrawal!")
+else:
+    print(f"Remaining Balance: {remaining_balance}")
+
+'''Q5) Store a product name, price, and availability status in variables, then display their values along with
+ their respective data types. Use a Boolean to represent product availability.'''
+
+product_name = input("Enter Product name: ")
+product_price = int(input("Enter product price: "))
+prod_availability_status = input("Is product available? (yes/no): ").lower() == "yes"
+
+print(f"{product_name} ", type(product_name))
+print(f"{product_price} ", type(product_price))
+print(f"{prod_availability_status} ", type(prod_availability_status))
+
+'''Q6) Accept a customer's full name and feedback, remove unnecessary spaces, convert the name to title case,
+ and print the first and last characters of the cleaned name.'''
+
+customer_name = input("Enter you FUll Name: ")
+feedback = input("Enter your Feedback: ")
+
+clear_name = customer_name.strip().title()
+clear_feedback = feedback.strip()
+
+print(f"Customer Name: {clear_name}")
+print(f"Feedback: {clear_feedback}")
+print(f"First character: {clear_name[0]}")
+print(f"Last Name: {clear_name[-1]}")
+
+'''Q7) A store has 250 products and receives three shipments of 50, 75, and 100 products.
+ Use a function and arithmetic operators to calculate the final inventory and return the result.'''
+
+def calculate_final_stock(initial_stock, shipment_1, shipment_2, shipment_3):
+    final_stock = initial_stock + shipment_1 + shipment_2 + shipment_3
+    return final_stock
+
+
+initial_stock = 250
+
+shipment_1 = 50
+shipment_2 = 75
+shipment_3 = 100
+
+final_stock = calculate_final_stock(
+    initial_stock, shipment_1, shipment_2, shipment_3
+)
+
+print(f"Final Stock: {final_stock}")
+
+'''Q8) Create a function that accepts a username and password, checks whether both are non-empty,
+ and returns True if both are provided or False otherwise.'''
+
+def validate_login(username,password):
+    if username != "" and password != "":
+        return True
+    else:
+        return False
+
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+login_status = validate_login(username,password)
+print(f"Login Status: {login_status}")
+
+'''Q9) Represent a payment amount using a float and a transaction reference using a string,
+ then create a function that checks whether the payment amount is positive and returns the transaction status.'''
+
+def process_payment(amount, transaction_reference):
+    if amount > 0:
+        return f"Payment of {amount:.2f} successful. Transaction ID: {transaction_reference}"
+    else:
+        return "Payment failed: Invalid amount."
+
+payment_amount = float(input("Enter payment amount: "))
+transaction_reference = input("Enter string transaction reference: ")
+
+payment_status = process_payment(payment_amount, transaction_reference)
+print(payment_status)
+
