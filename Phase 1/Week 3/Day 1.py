@@ -246,5 +246,136 @@ def intersect_sorted(a, b):
 
 print(intersect_sorted([1, 2, 2, 3, 5], [2, 2, 3, 4, 5]))
 
+'''Q16) Create a list [10, 20, 30, 40, 50]. Append 60, insert 15 at index 1, update the third element
+to 99, and remove the value 40. '''
+
+numbers = [10,20,30,40,50]
+
+numbers.append(60)
+numbers.insert(1,15)
+numbers[2] = 99
+numbers.remove(40)
+
+print(numbers)
+
+'''Q2 )Print the first, last, third, and second-last elements.
+Also find the index of 47 and count occurrences of 25.'''
 
 
+numbers = [12,25,38,47,56,69]
+
+print(numbers[0])
+print(numbers[-1])
+print(numbers[2])
+print(numbers[-2])
+print(numbers.index(47))
+print(numbers.count(25))
+
+'''Q3) Using slicing, print: First four elements, last three elements, elements from index 2 to 6,
+# elements at even indices, odd indices, and reversed list.'''
+
+numbers = [10,20,30,40,50,60,70,80,90,100]
+
+print(numbers[:4])
+print(numbers[-3:])
+print(numbers[2:7])
+print(numbers[::2])
+print(numbers[1::2])
+print(numbers[::-1])
+
+'''Q4) Demonstrate the difference between append(), extend(), and insert().'''
+
+a = [1, 2, 3]
+b = [4, 5]
+
+x = a.copy()
+x.append(b)
+print(x)
+
+y = a.copy()
+y.extend(b)
+print(y)
+
+z = a.copy()
+z.insert(1, b)
+print(z)
+
+'''Q5) Remove elements using remove(), pop(), del, and clear().'''
+
+numbers = [10,20,30,20,40,50]
+
+numbers.remove(20)
+print(numbers)
+
+print(numbers.pop())
+
+print(numbers.pop(1))
+
+del numbers[0]
+print(numbers)
+
+numbers.clear()
+print(numbers)
+
+'''Q6) # Create a 3x3 matrix with independent rows. Change the first row's second element to 9.'''
+
+matrix = [[0] * 3 for _ in range(3)]
+matrix[0][1] = 9
+
+print(matrix)
+
+'''Q7) Find the second largest distinct element without sorting. '''
+
+def second_largest(numbers):
+    first = None
+    second = None
+
+    for number in numbers:
+        if first is None or number > first:
+            second = first
+            first = number
+
+        elif number != first and (
+            second is None or number > second
+        ):
+            second = number
+
+    return second
+
+print(second_largest([45,12,89,34,89,67,35]))
+
+'''Q9) # Move all zeros to the end without creating another list.
+Preserve the order of non-zero elements.'''
+
+def move_zeroes(numbers):
+    position = 0
+
+    for number in numbers:
+        if number != 0:
+            numbers[position] = number
+            position += 1
+
+    for i in range(position, len(numbers)):
+        numbers[i] = 0
+
+    return numbers
+
+print(move_zeroes([0,5,0,3,8,0,2,0,7]))
+
+'''Q10) Rotate a list to the right by k positions.'''
+
+def rotate_list(numbers, k):
+    if not numbers:
+        return numbers
+
+    k = k % len(numbers)
+
+    if k == 0:
+        return numbers
+
+    numbers[:] = numbers[-k:] + numbers[:-k]
+
+    return numbers
+
+print(rotate_list([1,2,3,4,5,6,7], 3))
+    

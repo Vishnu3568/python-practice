@@ -110,3 +110,115 @@ t = (1, [2, 3])
 t[1].append(4)
 print(t)
 
+'''Q1) Demonstrate the difference between sort() and sorted().'''
+
+numbers = [45, 12, 89, 34, 67]
+
+new_numbers = sorted(numbers)
+
+print(numbers)
+print(new_numbers)
+
+numbers.sort()
+print(numbers)
+
+'''Q2) Sort numbers in descending order and reverse the list.'''
+
+numbers = [10, 50, 20, 40, 30]
+
+numbers.sort(reverse = True)
+print(numbers)
+
+numbers.reverse()
+print(numbers)
+
+'''Q3) Sort words according to their length.'''
+
+words = ["banana", "kiwi", "apple", "fig"]
+words.sort(key = len)
+
+print(words)
+
+'''Q4) Sort students by marks descending. If marks are equal, sort by name ascending.'''
+
+students = [
+    ("Vishnu", 95),
+    ("Abhi", 85),
+    ("Arun", 80)
+]
+
+students.sort(key = lambda student: (-student[1], student[0]))
+
+print(students)
+
+'''Q5) Create a list of squares from 1 to 10 using list comprehension.'''
+
+squares = [x ** 2 for x in range(1, 11)]
+
+print(squares)
+
+'''Q6) Create a list of even numbers from 1 to 20. Also label numbers from 1 to 10 as even or odd.'''
+
+evens = [x for x in range(1, 21) if x % 2 == 0]
+
+labels = [
+    "Even" if x % 2 == 0 else "Odd"
+    for x in range(1, 11)
+]
+
+print(evens)
+print(labels)
+
+'''Q7) Flatten a nested list using list comprehension.'''
+
+matrix = [[1,2,3], [4,5,6], [7,8,9]]
+
+flattened = [
+    element
+    for row in matrix
+    for element in row
+]
+
+print(flattened)
+
+'''Q8) Demonstrate aliasing and shallow copying.'''
+
+a = [10,20,30]
+b = a
+c = a.copy()
+
+b.append(40)
+c.append(50)
+
+print(a)
+print(b)
+print(c)
+
+'''Q9) Demonstrate shallow copy versus deep copy.'''
+
+import copy
+
+original = [[1, 2], [3, 4]]
+
+shallow = original.copy()
+deep = copy.deepcopy(original)
+
+shallow[0][0] = 99
+deep[1][0] = 100
+
+print(original)
+print(shallow)
+print(deep)
+
+'''Q10) Fix the mutable default argument problem.'''
+
+def add(item, bucket = None):
+    if bucket is None:
+        bucket = []
+
+    bucket.append(item)
+    return bucket
+
+print(add(1))
+print(add(2))
+
