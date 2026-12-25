@@ -243,3 +243,144 @@ def longest_unique_window(s):
 
 print(longest_unique_window("abcabcbb"))
 print(longest_unique_window("bbbbb"))
+
+
+'''Q1) Create an empty tuple, a single-element tuple, and convert a list and string into tuples.'''
+
+empty = ()
+single = (5,)
+numbers = tuple([1,2,3])
+characters = tuple("Python")
+
+print(empty)
+print(single)
+print(numbers)
+print(characters)
+
+print(type((5)))
+print(type((5,)))
+
+'''Q2) Demonstrate tuple packing, unpacking, and swapping.'''
+
+student = "Vishnu", 21, "Hyderabad"
+print(student)
+
+name, age, city = student
+print(name)
+print(age)
+print(city)
+
+a = 10
+b = 20
+
+a, b = b,a
+
+print (a,b)
+
+
+'''Q3) # Demonstrate starred unpacking.'''
+
+numbers = (10, 20, 30, 40, 50, 60)
+
+first, *middle, last = numbers
+
+print(first)
+print(middle)
+print(last)
+
+_, score, _ = ("Vishnu", 95, "CSE")
+
+print(score)
+
+'''Q4) Demonstrate indexing, slicing, concatenation, repetition, count(), and index() in tuples.'''
+
+numbers = (10, 20, 30, 20, 40)
+
+print(numbers[0])
+print(numbers[-1])
+print(numbers[1:4])
+print(numbers + (50,60))
+print(numbers * 2)
+print(numbers.count(20))
+print(numbers.index(30))
+
+'''Q5) Explain tuple immutability using a tuple containing a list.'''
+
+data = (10, [20, 30], 40)
+data[1].append(50)
+
+print(data)
+
+'''Q6) Demonstrate which tuples are hashable.'''
+
+valid = (10, 20, 30)
+invalid = (10, [20, 30])
+
+print(hash(valid))
+
+coordinates = {
+    (0,0): "Start",
+    (2,3): "Goal"
+}
+
+print(coordinates[(0, 0)])
+
+'''Q7) Create a namedtuple for a student.'''
+
+from collections import namedtuple
+
+Student = namedtuple("Student", ["name", "marks", "branch"])
+
+student = Student("Vishnu", 95, "IT")
+
+print(student.name)
+print(student.marks)
+print(student.branch)
+print(student[1])
+print(student._asdict())
+updated_student = student._replace(marks=98)
+
+print(updated_student)
+
+'''Q8) Write a function that returns the minimum, maximum, and average of a list as a tuple.'''
+
+def statistics(numbers):
+    if not numbers:
+        return None
+
+    minimum = min(numbers)
+    maximum = max(numbers)
+    average = sum(numbers) / len(numbers)
+
+    return minimum, maximum, average
+
+result = statistics([10, 20, 30, 40, 50])
+
+print(result)
+
+minimum, maximum, average = result
+
+print(minimum, maximum, average)
+
+'''Q9) Sort student records by marks descending, then age ascending, then name ascending.'''
+
+students = [
+    ("Ravi", 88, 21),
+    ("Asha", 92, 20),
+    ("Kiran", 88, 19),
+    ("Sam", 92, 22)
+]
+
+students.sort(
+    key = lambda student: (
+        student[1],
+        student[2],
+        student[0]
+    )
+)
+
+for student in students:
+    print(student)
+
+'''Q10) Count the number of unique coordinate points.'''
+
